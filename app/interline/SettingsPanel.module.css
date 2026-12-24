@@ -1,0 +1,269 @@
+.panel {
+  background: #fff;
+  scroll-margin-top: var(--above, 0px);
+}
+
+/* What the keyboard moves to stays clear of the video that sits above the settings on a phone. */
+.panel :is(a, button, input, select) {
+  scroll-margin-top: calc(var(--above, 0px) + 12px);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--bar);
+  padding: 0 24px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.head h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.head svg {
+  flex: none;
+  color: var(--blue);
+}
+
+/* What it is and what it does at the start of a row, how to change it at the end. */
+.setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 20px 24px 22px;
+  border-top: 1px solid var(--border);
+}
+
+.setting h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.setting p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.languages {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.languages li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.languages li > span:first-child {
+  width: 1ch;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.select {
+  position: relative;
+  flex: 1;
+}
+
+.select select {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: #fff;
+  color: inherit;
+  font: 500 0.875rem / 1 var(--font-mono);
+  appearance: none;
+  cursor: pointer;
+}
+
+.select select:hover {
+  border-color: var(--field-border);
+}
+
+.select svg {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  pointer-events: none;
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 40px;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--text);
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  height: 40px;
+  margin: 4px 0 -8px calc(1ch + 6px);
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: 500 0.875rem / 1 var(--font-mono);
+  cursor: pointer;
+}
+
+.add:hover {
+  color: var(--blue-hover);
+}
+
+.add[aria-disabled='true'] {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* Options side by side, sharing their borders; the chosen one is blue. As in the popup. */
+.choices {
+  display: flex;
+}
+
+.choices label {
+  position: relative;
+  flex: 1;
+  margin-left: -1px;
+  cursor: pointer;
+}
+
+.choices label:first-child {
+  margin-left: 0;
+}
+
+.choices input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choices span {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .choices label:hover span {
+    background: var(--panel);
+  }
+}
+
+.choices input:checked + span {
+  position: relative;
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+.choices input:focus-visible + span {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* A small frame standing for the video, with a dot in each spot. */
+.frame {
+  display: grid;
+  grid-template: 1fr 1fr / auto auto auto;
+  justify-content: space-between;
+  width: 224px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.frame label {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.frame label[data-value^='bottom'] {
+  align-self: end;
+}
+
+.frame input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid var(--field-border);
+  border-radius: 50%;
+  background: #fff;
+  appearance: none;
+  cursor: pointer;
+}
+
+.frame label:hover input {
+  border-color: var(--blue);
+}
+
+.frame input:checked {
+  border-color: var(--blue);
+  background: var(--blue);
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.frame input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.reset {
+  width: 100%;
+  height: 56px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+  font: 500 0.875rem / 1 var(--font-mono);
+  cursor: pointer;
+}
+
+.reset:hover:not(:disabled) {
+  background: var(--panel);
+}
+
+.reset:disabled {
+  color: var(--muted);
+  cursor: default;
+}

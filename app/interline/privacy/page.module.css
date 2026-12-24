@@ -1,0 +1,66 @@
+.policy {
+  max-width: calc(76ch + 2 * var(--edge));
+  padding: clamp(40px, 7vw, 96px) var(--edge) clamp(64px, 9vw, 128px);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.policy h1 {
+  margin: 0 0 24px;
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+
+.policy h2 {
+  margin: 56px 0 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.policy p,
+.policy ul {
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+
+.policy ul {
+  padding-left: 2.4ch;
+}
+
+.policy li {
+  margin-bottom: 8px;
+}
+
+.policy li::marker {
+  color: var(--blue);
+}
+
+.policy :global(.table) {
+  margin: 0 0 16px;
+  overflow-x: auto;
+}
+
+.policy table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.policy th,
+.policy td {
+  width: 33%;
+  padding: 12px 24px 12px 0;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.policy th {
+  border-top: 0;
+  font-weight: 600;
+}

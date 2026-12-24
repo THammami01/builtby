@@ -1,0 +1,29 @@
+.support {
+  padding-bottom: clamp(64px, 9vw, 128px);
+}
+
+.write {
+  padding: clamp(40px, 7vw, 96px) var(--edge) clamp(56px, 8vw, 120px);
+}
+
+.write h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+}
+
+/* The address on a line of its own. */
+.write h1 a {
+  display: block;
+  width: fit-content;
+  color: var(--blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.write p {
+  margin: 24px 0 0;
+  color: var(--muted);
+}

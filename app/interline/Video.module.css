@@ -1,0 +1,55 @@
+.video {
+  margin: 0;
+}
+
+.video a,
+.video iframe {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 73 / 45; /* the demo's own, so the player adds no black bars */
+  border: 0;
+  background: #000;
+}
+
+.video img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px 16px 20px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.video a:hover .play {
+  background: var(--blue-hover);
+}
+
+/* Small enough on a phone to leave the face in the picture free. */
+@media (max-width: 600px) {
+  .play {
+    gap: 8px;
+    padding: 10px 14px 10px 12px;
+    font-size: 0.875rem;
+    line-height: 20px;
+  }
+}
+
+.video figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-wrap: pretty;
+}

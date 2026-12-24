@@ -1,0 +1,68 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--head);
+  padding: 0 var(--edge);
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+  font-size: 0.875rem;
+}
+
+.header a {
+  text-decoration: none;
+}
+
+.header a:hover {
+  text-decoration: underline;
+}
+
+/* Whose it is, then what it is: tarekhammami/interline. */
+.address {
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+/* No room for both on the narrowest screens, and the footer has the link too. */
+@media (max-width: 349px) {
+  .header > a {
+    display: none;
+  }
+}
+
+.address,
+.address > a:first-child {
+  color: var(--muted);
+}
+
+.address .logo {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 48px;
+  padding: 28px var(--edge) 32px;
+  font-size: 0.875rem;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.footer p {
+  margin: 0;
+  color: var(--muted);
+}

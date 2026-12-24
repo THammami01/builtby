@@ -1,0 +1,115 @@
+/* One screen: the app's window takes whatever height the words leave. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.main h1 {
+  max-width: 22em;
+  margin: 0;
+  padding: clamp(24px, 5svh, 56px) var(--edge) clamp(28px, 5svh, 56px);
+  font-size: clamp(2.25rem, 5vw, 5rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.apps {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The whole entry is the link, except the video's own button. */
+.apps li {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+.apps a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.apps button {
+  z-index: 1;
+}
+
+.window {
+  display: grid;
+  flex: 1;
+  min-height: max(340px, 44svh);
+  margin: 0 var(--edge);
+}
+
+.about {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 32px;
+  padding: 18px var(--edge) 20px;
+}
+
+.about h2,
+.about p {
+  margin: 0;
+}
+
+.about h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.about a {
+  text-decoration: none;
+}
+
+.about p {
+  color: var(--muted);
+}
+
+.apps li:hover h2 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.apps li:has(a:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: -4px;
+}
+
+.about a:focus-visible {
+  outline: 0;
+}
+
+.footer {
+  padding: 18px var(--edge) 24px;
+  border-top: 1px solid var(--border);
+}
+
+/* On a phone the window is as wide as on Interline's page, so its captions wrap alike and travel there unchanged. */
+@media (max-width: 760px) {
+  .window {
+    margin: 0;
+  }
+
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
