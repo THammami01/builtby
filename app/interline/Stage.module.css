@@ -71,10 +71,16 @@
   line-height: var(--row);
 }
 
-/* On a phone, three languages can take two rows each. More have to keep to one, and the longest line is about 25em. */
+/* On a phone, every language keeps to one row, or the lines are hard to tell apart. The longest of the first three is about
+   24em, and it's about 25em once there are more. Only Portuguese is longer, and takes two. */
 @container (width < 600px) {
+  .lines {
+    --longest: 24.3;
+    --size: round(down, clamp(0.75rem, 100cqi / var(--longest), 1.3125rem), 1px);
+  }
+
   .lines:has(> :nth-child(4)) {
-    --size: round(down, clamp(0.875rem, (100cqi - 24px) / 25.2, 1.3125rem), 1px);
+    --longest: 25.2;
   }
 }
 
