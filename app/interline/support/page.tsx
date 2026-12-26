@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Fact, Facts } from '../Facts';
+import { Fact, Facts } from '../../Facts';
 import { EMAIL } from '../../site';
 import { SUPPORT } from '../links';
 import styles from './page.module.css';

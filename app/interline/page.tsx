@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { Fact, Facts } from '../Facts';
 import { SITE_NAME } from '../site';
+import { Start } from '../Start';
 import { DemoProvider } from './demo';
-import { Fact, Facts } from './Facts';
 import { STORE } from './links';
 import styles from './page.module.css';
 import { Show } from './Show';
@@ -27,14 +28,9 @@ export default function Interline() {
         <h1 className="visually-hidden">Interline: YouTube captions in several languages at once</h1>
 
         <Show>
-          <div className={styles.start}>
-            <a className={styles.button} href={STORE}>
-              Add to Chrome
-            </a>
-            <p>
-              Free, and great for practising a language you’re learning: the original, with yours right under it.
-            </p>
-          </div>
+          <Start href={STORE} label="Add to Chrome">
+            Free, and great for practising a language you’re learning: the original, with yours right under it.
+          </Start>
         </Show>
 
         <section className={styles.demo}>

@@ -1,0 +1,36 @@
+.start {
+  display: flex;
+  align-items: center;
+  gap: 20px 32px;
+}
+
+.start p {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+.button {
+  flex: none;
+  padding: 16px 28px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--accent-hover);
+  }
+}
+
+@media (max-width: 999px) {
+  .start {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

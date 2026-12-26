@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { ViewTransition } from 'react';
-import { Stage } from './interline/Stage';
+import { HEADLINE, Stage as AdBlocker } from './ad-blocker/Stage';
+import { Stage as Interline } from './interline/Stage';
 import styles from './page.module.css';
 import { EMAIL, SITE_NAME } from './site';
+import { Picture as TabsSaver } from './tabs-saver/Stage';
 
 export default function Home() {
   return (
@@ -13,7 +15,7 @@ export default function Home() {
           <li>
             <div className={styles.window}>
               <ViewTransition name="interline" share="window" default="none">
-                <Stage />
+                <Interline />
               </ViewTransition>
             </div>
             <div className={styles.about}>
@@ -22,6 +24,34 @@ export default function Home() {
               </h2>
               <p>YouTube captions in several languages at once.</p>
               <p>Free, for Chrome</p>
+            </div>
+          </li>
+          <li>
+            <div className={styles.window}>
+              <ViewTransition name="tabs-saver" share="window" default="none">
+                <TabsSaver />
+              </ViewTransition>
+            </div>
+            <div className={styles.about}>
+              <h2>
+                <Link href="/tabs-saver">Chrome Tabs Saver</Link>
+              </h2>
+              <p>A window’s tabs, saved to open again.</p>
+              <p>Free, for Chrome</p>
+            </div>
+          </li>
+          <li>
+            <div className={styles.window}>
+              <ViewTransition name="ad-blocker" share="window" default="none">
+                <AdBlocker headline={<p>{HEADLINE}</p>} />
+              </ViewTransition>
+            </div>
+            <div className={styles.about}>
+              <h2>
+                <Link href="/ad-blocker">YouTube Ad Blocker</Link>
+              </h2>
+              <p>Skipped ads and counted the minutes.</p>
+              <p>Retired</p>
             </div>
           </li>
         </ul>

@@ -1,0 +1,182 @@
+/* The window runs off the bottom of the stage. Narrow, the headline is above it; wide, it's what the window shows. */
+.stage {
+  --around: clamp(16px, 5cqi, 96px);
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: clip;
+  isolation: isolate;
+  background: #b484ec;
+  container-type: inline-size;
+}
+
+.picture {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.headline {
+  grid-area: 1 / 1;
+  z-index: 1;
+  padding: 28px 16px 24px;
+  pointer-events: none;
+}
+
+.headline > * {
+  max-width: 10em;
+  margin: 0;
+  font-size: clamp(2rem, 5.4cqi, 6.5rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.window {
+  grid-area: 2 / 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0 16px;
+  padding-bottom: 16px;
+  border-radius: 12px 12px 0 0;
+  background: #fff;
+}
+
+.strip {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding: 0 6px 0 12px;
+  border-radius: inherit;
+  background: #e3d1fa;
+}
+
+.strip ul {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strip li {
+  flex: 0 1 220px;
+  min-width: 0;
+  padding: 0 14px;
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  font: 500 0.8125rem / 36px var(--captions);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: open 0.28s cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
+}
+
+.strip li:first-child {
+  background: #fff;
+}
+
+.strip li:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.strip li:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.strip li:nth-child(n + 4) {
+  animation-delay: 0.15s;
+}
+
+/* Tabs come in one after another when a window opens. */
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.strip button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: center;
+  width: 36px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.strip button[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.strip button:focus-visible {
+  outline-color: var(--text);
+}
+
+@media (hover: hover) {
+  .strip button:not([aria-disabled='true']):hover {
+    background: #d32f2f;
+    color: #fff;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  height: 44px;
+  padding: 0 24px 0 12px;
+}
+
+.address {
+  flex: 1;
+  height: 28px;
+  border-radius: 14px;
+  background: #f3ecfc;
+}
+
+/* More of each title in the little room there is. */
+@container (max-width: 599px) {
+  .strip li {
+    padding: 0 8px;
+    font-size: 0.75rem;
+    text-overflow: clip;
+  }
+}
+
+@container (min-width: 600px) {
+  .window {
+    grid-area: 1 / 1 / 3 / 2;
+    margin: clamp(24px, 3.4cqi, 56px) var(--around) 0;
+  }
+
+  /* Beside the popup, which is 320px wide and 16px from the edge. */
+  .headline {
+    margin: calc(clamp(24px, 3.4cqi, 56px) + 88px) calc(var(--around) + 336px) 0 var(--around);
+    padding: clamp(16px, 3cqi, 56px) 8px 0 clamp(16px, 3cqi, 56px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip li {
+    animation: none;
+  }
+}

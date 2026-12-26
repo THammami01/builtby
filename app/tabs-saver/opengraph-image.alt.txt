@@ -1,0 +1,1 @@
+A browser window that says “Close the window. Keep the tabs.”, with Chrome Tabs Saver open in it.

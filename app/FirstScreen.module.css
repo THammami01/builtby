@@ -1,0 +1,58 @@
+/* On a small screen, the stage is as tall as it needs to be. */
+.screen {
+  display: grid;
+}
+
+.stage {
+  display: grid;
+  min-width: 0;
+}
+
+.bar {
+  display: grid;
+  gap: 24px;
+  padding: 20px var(--edge) 28px;
+  border-top: 1px solid var(--border);
+}
+
+/* Two rows whether it needs them or not, so the page keeps still as it changes. */
+.hint {
+  min-height: 3.1em;
+  margin: 0;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+
+/* The stage and its bar fill the window. */
+@media (min-width: 1000px) {
+  .screen {
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: max(560px, 100svh - var(--head));
+  }
+
+  .stage {
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    align-items: center;
+    gap: 24px 48px;
+    min-height: 104px;
+    padding-block: 20px;
+  }
+
+  .hint {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (scripting: none) {
+  .hint {
+    display: none;
+  }
+}

@@ -8,6 +8,11 @@
   --field-border: #a1a1a1;
   --panel: #fafafa;
 
+  /* Buttons, in the colours of the app whose page it is: AppFrame sets them. */
+  --accent: var(--blue);
+  --accent-hover: var(--blue-hover);
+  --on-accent: #fff;
+
   /* What captions are set in. No monospace font may come before Arabic: Chrome would draw its letters unjoined. */
   --captions: var(--font-roboto), var(--font-roboto-extended), var(--font-roboto-cyrillic), var(--font-roboto-vietnamese),
     system-ui, sans-serif;

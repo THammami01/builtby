@@ -1,0 +1,183 @@
+.popup {
+  display: flex;
+  flex: 0 1 420px;
+  flex-direction: column;
+  align-self: flex-end;
+  width: min(320px, 100% - 16px);
+  min-height: 0;
+  margin-right: 8px;
+  overflow: hidden;
+  background: #121212;
+  box-shadow: 0 8px 28px rgb(44 32 57 / 0.35);
+  color: #d0d0d0;
+  font-family: var(--captions);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.popup button,
+.popup input {
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+}
+
+.popup button {
+  cursor: pointer;
+}
+
+.popup :focus-visible {
+  outline-color: #fff;
+  outline-offset: -2px;
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding-left: 12px;
+  background: #1f1f1f;
+}
+
+.head p {
+  margin: 0;
+  color: #dbdbdb;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.head img {
+  display: block;
+}
+
+.saved {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
+}
+
+.saved h2 {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.saved ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  border-radius: 4px;
+  background: #1f1f1f;
+  transition: background 0.6s;
+}
+
+/* A window that was just saved shows up in the button's colour. */
+@starting-style {
+  .row {
+    background: #b484ec;
+  }
+}
+
+.row > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+}
+
+.row > div > button:not(.name) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 4px;
+  background: #b484ec;
+  color: #000;
+}
+
+/* Restoring stands apart from the two that change the list. */
+.row > div > .name + button {
+  margin-right: 6px;
+}
+
+.popup .name {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  overflow: hidden;
+  background: none;
+  color: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popup input.name {
+  background: #121212;
+}
+
+.saved .tabs {
+  gap: 4px;
+  padding: 10px 16px 12px;
+  border-top: 2px solid rgb(128 128 128 / 0.25);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.save {
+  display: flex;
+  flex: none;
+  height: 60px;
+  border-bottom: 10px solid #444;
+}
+
+.save input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
+  background: #1f1f1f;
+  color: #d0d0d0;
+  font-size: 0.875rem;
+}
+
+.save input::placeholder {
+  color: #9a9a9a;
+}
+
+.save button {
+  flex: none;
+  width: 90px;
+  padding: 0;
+  background: #b484ec;
+  color: #2c2039;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .save button:hover,
+  .row > div > button:not(.name):hover {
+    background: #c9a4f4;
+  }
+}
+
+/* Phones zoom in on a field whose text is smaller than this. */
+@media (pointer: coarse) {
+  .popup input {
+    font-size: 1rem;
+  }
+}
