@@ -13,6 +13,11 @@ export default function TabsSaverLayout({ children }: { children: ReactNode }) {
       logo="tabs-saver"
       source={SOURCE}
       accent={ACCENT}
+      links={[
+        { href: '/tabs-saver/privacy', label: 'Privacy policy' },
+        { href: SOURCE, label: 'Source code' },
+        { href: '/tabs-saver/support', label: 'Support' },
+      ]}
     >
       {children}
     </AppFrame>
