@@ -153,12 +153,10 @@
   background: #f3ecfc;
 }
 
-/* More of each title in the little room there is. */
 @container (max-width: 599px) {
   .strip li {
     padding: 0 8px;
     font-size: 0.75rem;
-    text-overflow: clip;
   }
 }
 

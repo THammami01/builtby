@@ -29,7 +29,7 @@
 }
 
 /* The whole entry is the link, except the video's own button. */
-.apps li {
+.apps > li {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -81,12 +81,12 @@
   color: var(--muted);
 }
 
-.apps li:hover h2 a {
+.apps > li:hover h2 a {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
 
-.apps li:has(a:focus-visible) {
+.apps > li:has(a:focus-visible) {
   outline: 2px solid var(--text);
   outline-offset: -4px;
 }
@@ -100,8 +100,8 @@
   border-top: 1px solid var(--border);
 }
 
-/* The first app has the first screen, with the top of the others in view under it. The others share a row. */
-.apps li:first-child .window {
+/* The first app has the first screen, with the top of the others in view under it. The next two share a row, and code gets a wide one. */
+.apps > li:first-child .window {
   height: max(340px, 58svh);
 }
 
@@ -111,28 +111,32 @@
     row-gap: 28px;
   }
 
-  .apps li:first-child {
+  .apps > li:is(:first-child, :nth-child(4)) {
     grid-column: 1 / -1;
   }
 
-  .apps li:not(:first-child) .window {
+  .apps > li:is(:nth-child(2), :nth-child(3)) .window {
     height: clamp(420px, 34vw, 720px);
   }
 
-  .apps li:nth-child(2) {
+  .apps > li:nth-child(4) .window {
+    height: clamp(340px, 29vw, 560px);
+  }
+
+  .apps > li:nth-child(2) {
     --end: calc(var(--edge) / 2);
   }
 
-  .apps li:nth-child(3) {
+  .apps > li:nth-child(3) {
     --start: calc(var(--edge) / 2);
   }
 
   /* Half a window has no room for all of it in one row. */
-  .apps li:not(:first-child) .about {
+  .apps > li:is(:nth-child(2), :nth-child(3)) .about {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .apps li:not(:first-child) .about p:last-child {
+  .apps > li:is(:nth-child(2), :nth-child(3)) .about p:last-child {
     grid-area: 1 / 2;
   }
 }

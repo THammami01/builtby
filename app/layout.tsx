@@ -7,7 +7,7 @@ import { SITE, SITE_NAME } from './site';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: SITE_NAME,
-  description: 
+  description:
     'The home of the apps Tarek Hammami builds: Interline, for YouTube captions in several languages at once, Chrome Tabs Saver and more.',
   alternates: { canonical: '/' },
   openGraph: { siteName: SITE_NAME, locale: 'en_GB', type: 'website' },

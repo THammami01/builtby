@@ -4,6 +4,7 @@ import { HEADLINE, Stage as AdBlocker } from './ad-blocker/Stage';
 import { Stage as Interline } from './interline/Stage';
 import styles from './page.module.css';
 import { EMAIL, SITE_NAME } from './site';
+import { Picture as Snippets } from './snippets/Stage';
 import { Picture as TabsSaver } from './tabs-saver/Stage';
 
 export default function Home() {
@@ -52,6 +53,20 @@ export default function Home() {
               </h2>
               <p>Skipped ads and counted the minutes.</p>
               <p>Retired</p>
+            </div>
+          </li>
+          <li>
+            <div className={styles.window}>
+              <ViewTransition name="snippets" share="window" default="none">
+                <Snippets />
+              </ViewTransition>
+            </div>
+            <div className={styles.about}>
+              <h2>
+                <Link href="/snippets">React TS Code Snippets</Link>
+              </h2>
+              <p>React and TypeScript from a few letters.</p>
+              <p>Free, for VS Code</p>
             </div>
           </li>
         </ul>

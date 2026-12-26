@@ -25,7 +25,7 @@ export const NAME = 'Lisbon trip';
 const NEW: readonly string[] = ['New tab'];
 
 export const INITIAL: Windows = {
-  tabs: ['Flights to Lisbon', 'Rooms in Alfama', 'Tram 28 timetable', 'Pastel de nata recipe'],
+  tabs: ['Flights', 'Hotels', 'Tram 28', 'Weather'],
   shown: 0,
   saved: [
     { id: 1, name: 'Flat hunting', tabs: ['Two rooms, with balcony', 'Moving checklist', 'Average rents by district'] },

@@ -1,0 +1,1 @@
+A code editor whose first comment says “Type a few letters. Press Tab.”, with a React component called Card under it and a list of ten abbreviations.

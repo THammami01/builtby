@@ -1,0 +1,74 @@
+/* The colours are those of VS Code's dark theme. */
+.code {
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  counter-reset: line;
+  list-style: none;
+  white-space: pre;
+}
+
+.code li {
+  min-height: 1.6em;
+  line-height: 1.6;
+  counter-increment: line;
+}
+
+.code li::before {
+  display: inline-block;
+  width: 1ch;
+  margin-right: 2.5ch;
+  color: #858585;
+  content: counter(line);
+}
+
+.code [data-kind='word'] {
+  color: #c586c0;
+}
+
+.code [data-kind='keyword'] {
+  color: #569cd6;
+}
+
+.code [data-kind='type'] {
+  color: #4ec9b0;
+}
+
+.code [data-kind='call'] {
+  color: #dcdcaa;
+}
+
+.code [data-kind='name'] {
+  color: #9cdcfe;
+}
+
+.code [data-kind='string'] {
+  color: #ce9178;
+}
+
+.code input {
+  box-sizing: content-box;
+  height: 1.3em;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #4b4b4b;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+.code input:focus-visible {
+  outline: 1px solid #61dafb;
+  outline-offset: 1px;
+}
+
+/* Where a name will turn up once it's typed. */
+.code [data-gap]::before {
+  display: inline-block;
+  width: 1ch;
+  height: 1.1em;
+  background: #383838;
+  content: '';
+  vertical-align: text-bottom;
+}
