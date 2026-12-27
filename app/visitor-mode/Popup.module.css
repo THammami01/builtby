@@ -1,0 +1,70 @@
+.popup {
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(44 7 40 / 0.28);
+  color: #1d1d1f;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e6e6e8;
+  font-weight: 600;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  color: #5f5f63;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.switch strong {
+  display: block;
+  color: #1d1d1f;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.switch input {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  margin: 0;
+  border-radius: 14px;
+  background: #76767b;
+  appearance: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.switch input::before {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  content: '';
+  transition: transform 0.15s;
+}
+
+.switch input:checked {
+  background: #8a2a5c;
+}
+
+.switch input:checked::before {
+  transform: translateX(18px);
+}
+
+.switch input:focus-visible {
+  outline-color: #8a2a5c;
+}

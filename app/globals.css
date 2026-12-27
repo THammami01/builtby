@@ -117,6 +117,12 @@ a:hover {
   object-position: center bottom;
 }
 
+/* A profile is held where it starts. */
+::view-transition-old(visitor-mode),
+::view-transition-new(visitor-mode) {
+  object-position: left top;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),

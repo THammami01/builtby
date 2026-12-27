@@ -1,0 +1,280 @@
+/* Everything goes by the width of the page it's on, which can be a phone's on any screen. */
+.profile {
+  --coral: #ff8f7c;
+  --on-coral: #2c0728;
+  --gap: 8px;
+  --inside: 16px;
+  --move: 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.profile p {
+  margin: 0;
+}
+
+.column {
+  min-width: 0;
+  transition: margin var(--move);
+}
+
+.column > * {
+  margin-bottom: var(--gap);
+}
+
+.top,
+.card,
+.private {
+  overflow: hidden;
+  background: var(--card);
+}
+
+.section {
+  position: relative;
+  padding: calc(0.8 * var(--inside)) var(--inside) var(--inside);
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* The cover, with the photo halfway over its bottom edge. */
+.top {
+  container-type: inline-size;
+}
+
+.cover,
+.intro {
+  --photo: clamp(80px, var(--photo-size, 15cqi), 148px);
+
+  position: relative;
+  padding: 0 var(--inside) var(--inside);
+}
+
+.cover {
+  padding-bottom: calc(0.5 * var(--photo));
+  background: #5d1649;
+  color: #fff;
+}
+
+.cover > :first-child {
+  margin: 0;
+  padding: 0.55em 0 0.5em;
+  font: 500 clamp(1.375rem, var(--headline-size, 7.2cqi), 6.5rem) / 1.12 var(--font-mono);
+  letter-spacing: -0.055em;
+}
+
+.cover > :first-child span {
+  display: block;
+}
+
+.intro {
+  display: flow-root;
+}
+
+.photo {
+  display: block;
+  width: var(--photo);
+  height: var(--photo);
+  margin: calc(-0.5 * var(--photo)) 0 10px -4px;
+  border: 4px solid var(--card);
+  border-radius: 50%;
+  background: #ffe1e6;
+}
+
+.name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.buttons span {
+  padding: 0 16px;
+  border-radius: 18px;
+  background: var(--coral);
+  color: var(--on-coral);
+  font-weight: 600;
+  line-height: 36px;
+  white-space: nowrap;
+}
+
+/* What only the owner sees: pencils, buttons and cards. */
+.edit {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--on-coral);
+  transition:
+    transform var(--move),
+    visibility var(--move);
+}
+
+.private {
+  display: grid;
+  grid-template-rows: 1fr;
+  background: var(--coral);
+  color: var(--on-coral);
+  transition:
+    grid-template-rows var(--move),
+    margin var(--move),
+    opacity var(--move);
+}
+
+.private > div {
+  min-height: 0;
+}
+
+.private .section > svg {
+  position: absolute;
+  top: 18px;
+  right: 21px;
+}
+
+.private hr {
+  margin: 12px 0;
+  border: 0;
+  border-top: 1px solid;
+  opacity: 0.25;
+}
+
+.who svg {
+  vertical-align: -3px;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  padding-top: 12px;
+}
+
+.counts strong {
+  font-size: 1.25rem;
+}
+
+/* What's the same for everybody is in blocks. */
+.lines {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+}
+
+.lines span {
+  height: 10px;
+  background: var(--block);
+}
+
+.lines span:last-child {
+  width: 62%;
+}
+
+.section > .lines {
+  margin-top: 14px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.item::before {
+  width: 48px;
+  height: 48px;
+  background: var(--block);
+  content: '';
+}
+
+.item[data-round='true']::before {
+  border-radius: 50%;
+}
+
+/* As visitors see it. */
+.profile[data-on='true'] .edit {
+  visibility: hidden;
+  transform: scale(0);
+}
+
+.profile[data-on='true'] .private {
+  grid-template-rows: 0fr;
+  margin-bottom: 0;
+  opacity: 0;
+}
+
+.profile[data-on='true'] .buttons span {
+  background: none;
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: inherit;
+  cursor: not-allowed;
+}
+
+.profile[data-on='true'] .buttons span:first-child {
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--card);
+}
+
+@container (min-width: 560px) {
+  .profile {
+    --gap: 12px;
+    --inside: 24px;
+
+    max-width: calc(1128px + 2 * 24px);
+    margin: 0 auto;
+    padding: 24px 24px 0;
+  }
+
+  .top,
+  .card,
+  .private {
+    border-radius: 10px;
+  }
+}
+
+@container (min-width: 1000px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 16px;
+  }
+}
+
+/* The second column is as wide as the popup, and starts below it. */
+@container (min-width: 720px) {
+  .profile[data-full='true'] {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 16px;
+    max-width: none;
+  }
+
+  .profile[data-full='true'] .column:last-child {
+    margin-top: var(--below-popup);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .column,
+  .edit,
+  .private {
+    transition: none;
+  }
+}

@@ -16,8 +16,13 @@
   text-decoration: none;
 }
 
-.header a:hover {
+.header a[href]:hover {
   text-decoration: underline;
+}
+
+.header a:not([href]),
+.footer a:not([href]) {
+  color: var(--muted);
 }
 
 /* Whose it is, then what it is: tarekhammami/interline. */
@@ -29,6 +34,19 @@
 /* No room for both on the narrowest screens, and the footer has the link too. */
 @media (max-width: 349px) {
   .header > a {
+    display: none;
+  }
+}
+
+/* A long name leaves less room, and "(soon)" takes more of it. */
+@media (max-width: 379px) {
+  .header[data-long='true'] > a {
+    display: none;
+  }
+}
+
+@media (max-width: 439px) {
+  .header > a:not([href]) {
     display: none;
   }
 }

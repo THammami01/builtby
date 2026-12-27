@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import styles from './AppFrame.module.css';
+import { MAKER_SITE, SITE_NAME } from './site';
 
 interface AppFrameProps {
   /** Where the app's page is, like /interline. */
@@ -8,11 +9,12 @@ interface AppFrameProps {
   name: string;
   /** The name as the address at the top spells it. */
   logo: ReactNode;
-  source: string;
+  /** Undefined until it's public, like any address in `links`: the link then says so. */
+  source: string | undefined;
   /** The app's own colours for buttons. Without them, they're Interline's. */
   accent?: { color: string; hover: string; text: string };
   /** The footer's links: only the source code, unless the app has more pages. */
-  links?: { href: string; label: string }[];
+  links?: { href: string | undefined; label: string }[];
   children: ReactNode;
 }
 
@@ -22,7 +24,7 @@ export function AppFrame({ path, name, logo, source, accent, links = [{ href: so
 
   return (
     <div style={colors as CSSProperties}>
-      <header className={styles.header}>
+      <header className={styles.header} data-long={path.length > 11}>
         <div className={styles.address}>
           <Link href="/">tarekhammami</Link>
           <span aria-hidden="true">/</span>
@@ -30,19 +32,26 @@ export function AppFrame({ path, name, logo, source, accent, links = [{ href: so
             {logo}
           </Link>
         </div>
-        <a href={source}>Source code</a>
+        <To href={source}>Source code</To>
       </header>
       {children}
       <footer className={styles.footer}>
         <nav aria-label={name}>
           {links.map(({ href, label }) => (
-            <Link key={href} href={href}>
+            <To key={label} href={href}>
               {label}
-            </Link>
+            </To>
           ))}
         </nav>
-        <p>Built by Tarek Hammami</p>
+        <p>
+          <a href={MAKER_SITE}>{SITE_NAME}</a>
+        </p>
       </footer>
     </div>
   );
+}
+
+/** A link, or its place while there's nowhere to go yet. */
+function To({ href, children }: { href: string | undefined; children: ReactNode }) {
+  return href ? <Link href={href}>{children}</Link> : <a>{children} (soon)</a>;
 }

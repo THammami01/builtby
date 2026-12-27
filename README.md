@@ -1,4 +1,4 @@
-# Built by Tarek Hammami
+# [Built by Tarek Hammami](https://tarekhammami.com)
 
 The home of the apps I build: **[builtby.tarekhammami.com](https://builtby.tarekhammami.com)**
 
@@ -6,6 +6,9 @@ The home of the apps I build: **[builtby.tarekhammami.com](https://builtby.tarek
 
 **[Interline](https://builtby.tarekhammami.com/interline)** shows YouTube captions in several languages at once. Free, for Chrome.<br>
 [Add to Chrome](https://chromewebstore.google.com/detail/interline/fonnmlgnmdaffddpeckmbfpcehhhhbpm) · [Source code](https://github.com/THammami01/interline-captions)
+
+**[Visitor Mode for LinkedIn](https://builtby.tarekhammami.com/visitor-mode)** shows your own LinkedIn profile the way visitors see it. Free, for Chrome.<br>
+[Add to Chrome](https://chromewebstore.google.com/detail/knclkiijememoihfaeckmmoaaceclfpf) · [Source code](https://github.com/THammami01/visitor-mode-for-linkedin)
 
 **[Chrome Tabs Saver](https://builtby.tarekhammami.com/tabs-saver)** saves a window's tabs under a name, to open again later. Free, for Chrome.<br>
 [Add to Chrome](https://chromewebstore.google.com/detail/chrome-tabs-saver/imcblbcheefgipfifboinjofemckfdmk) · [Source code](https://github.com/THammami01/tabs-saver)

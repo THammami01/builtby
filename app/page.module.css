@@ -21,6 +21,14 @@
   text-wrap: balance;
 }
 
+.maker {
+  text-decoration: none;
+}
+
+.maker:hover {
+  text-decoration: underline;
+}
+
 .apps {
   display: grid;
   margin: 0;
@@ -100,7 +108,7 @@
   border-top: 1px solid var(--border);
 }
 
-/* The first app has the first screen, with the top of the others in view under it. The next two share a row, and code gets a wide one. */
+/* The first app has the first screen, with the top of the others in view under it. The third and fourth share a row, and the others get a wide one. */
 .apps > li:first-child .window {
   height: max(340px, 58svh);
 }
@@ -111,32 +119,36 @@
     row-gap: 28px;
   }
 
-  .apps > li:is(:first-child, :nth-child(4)) {
+  .apps > li:not(:nth-child(3), :nth-child(4)) {
     grid-column: 1 / -1;
   }
 
-  .apps > li:is(:nth-child(2), :nth-child(3)) .window {
+  .apps > li:nth-child(2) .window {
+    height: clamp(360px, 29vw, 560px);
+  }
+
+  .apps > li:is(:nth-child(3), :nth-child(4)) .window {
     height: clamp(420px, 34vw, 720px);
   }
 
-  .apps > li:nth-child(4) .window {
+  .apps > li:nth-child(5) .window {
     height: clamp(340px, 29vw, 560px);
   }
 
-  .apps > li:nth-child(2) {
+  .apps > li:nth-child(3) {
     --end: calc(var(--edge) / 2);
   }
 
-  .apps > li:nth-child(3) {
+  .apps > li:nth-child(4) {
     --start: calc(var(--edge) / 2);
   }
 
   /* Half a window has no room for all of it in one row. */
-  .apps > li:is(:nth-child(2), :nth-child(3)) .about {
+  .apps > li:is(:nth-child(3), :nth-child(4)) .about {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .apps > li:is(:nth-child(2), :nth-child(3)) .about p:last-child {
+  .apps > li:is(:nth-child(3), :nth-child(4)) .about p:last-child {
     grid-area: 1 / 2;
   }
 }
